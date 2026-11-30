@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>📚</text></svg>">
+<title>电商题库完整练习</title>
+<style>
+
+:root {
+  --bg:#f6f7fb;--card:#ffffff;--ink:#172033;--muted:#6b7280;--line:#e6e8ef;
+  --brand:#4f7cff;--brand2:#eaf0ff;--ok:#16a34a;--ok-bg:#ecfdf3;--bad:#dc2626;--bad-bg:#fff1f2;
+  --shadow:0 14px 34px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;background:linear-gradient(180deg,#f8faff 0%,var(--bg) 42%,#f3f4f8 100%);color:var(--ink)}
+.app{max-width:1180px;margin:0 auto;padding:28px 18px 54px}
+.header{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+h1{margin:0;font-size:30px;letter-spacing:.02em}
+.sub{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.7}
+.pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.pill{background:var(--card);border:1px solid var(--line);box-shadow:0 8px 20px rgba(15,23,42,.05);border-radius:999px;padding:9px 13px;color:#334155;font-size:13px;white-space:nowrap}
+.toolbar{position:sticky;top:0;z-index:10;margin:0 0 18px;padding:12px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.progress-wrap{min-width:260px;flex:1}
+.stats{display:flex;gap:12px;flex-wrap:wrap;color:#475569;font-size:14px;margin-bottom:8px}
+.stats b{color:var(--ink)}
+.bar{height:10px;background:#edf1f7;border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--brand),#7c9cff);border-radius:999px;transition:.25s}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button{border:none;border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer;transition:.18s;font-family:inherit}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+.primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(79,124,255,.25)}
+.small-btn{background:#fff;border:1px solid var(--line);color:#334155;padding:7px 10px;font-size:13px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 24px rgba(15,23,42,.05);transition:.2s}
+.card.correct{border-color:rgba(22,163,74,.42);background:linear-gradient(180deg,#fff 0%,#fbfffd 100%)}
+.card.wrong{border-color:rgba(220,38,38,.42);background:linear-gradient(180deg,#fff 0%,#fffafa 100%)}
+.card-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--brand2);color:#315bdc;padding:6px 10px;font-size:12px;font-weight:700}
+.tag.judge{background:#f0fdf4;color:#15803d}
+.status{font-size:13px;color:var(--muted);white-space:nowrap}
+.status.ok{color:var(--ok);font-weight:800}
+.status.bad{color:var(--bad);font-weight:800}
+.qtitle{font-size:16px;line-height:1.75;font-weight:800;margin-bottom:12px}
+.options{display:grid;gap:9px}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:10px 11px;background:#fff;line-height:1.55;cursor:pointer;transition:.16s}
+.option:hover{border-color:#b9c7ff;background:#fbfcff}
+.option input{margin-top:4px;accent-color:var(--brand)}
+.option .key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:8px;background:#f2f5fb;font-weight:800;color:#334155}
+.option.selected{border-color:#8ba5ff;background:#f7f9ff}
+.option.right{border-color:rgba(22,163,74,.55);background:var(--ok-bg)}
+.option.wrong{border-color:rgba(220,38,38,.55);background:var(--bad-bg)}
+.option.locked{cursor:not-allowed;opacity:.94}
+.option.locked:hover{transform:none;border-color:var(--line);background:#fff}
+.card.correct .option.right:hover{background:var(--ok-bg);border-color:rgba(22,163,74,.55)}
+.card.wrong .option.right:hover{background:var(--ok-bg);border-color:rgba(22,163,74,.55)}
+.card.wrong .option.wrong:hover{background:var(--bad-bg);border-color:rgba(220,38,38,.55)}
+.card-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.answer-line{color:#475569}
+.analysis{display:none;margin-top:12px;padding:12px 13px;border-radius:14px;background:#f8fafc;border:1px dashed #ccd5e1;color:#334155;font-size:14px;line-height:1.75}
+.analysis.show{display:block}
+.analysis b{color:#111827}
+.note{font-size:13px;color:var(--muted);line-height:1.7;margin-top:12px}
+@media (max-width:820px){.header{align-items:flex-start;flex-direction:column}.pills{justify-content:flex-start}.grid{grid-template-columns:1fr}.toolbar{top:0}.card,.short-card{padding:14px;border-radius:18px}.qtitle{font-size:15px}.short-title h2{font-size:19px}.short-answer{font-size:13px;padding:11px 12px}.option{padding:9px 10px}}
+@media print{.toolbar,.small-btn{display:none}body{background:#fff}.grid{grid-template-columns:1fr}.card,.short-card{break-inside:avoid;box-shadow:none}}
+
+/* 追加：简答题区域（不影响原有选择题/判断题脚本） */
+.short-section{margin-top:22px}
+.short-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.short-title h2{margin:0;font-size:22px;letter-spacing:.02em}
+.short-title .short-sub{color:var(--muted);font-size:13px;line-height:1.7}
+.short-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.short-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 24px rgba(15,23,42,.05)}
+.short-answer{margin-top:12px;padding:13px 14px;border-radius:15px;background:#f8fafc;border:1px dashed #ccd5e1;color:#334155;font-size:14px;line-height:1.85;white-space:pre-wrap}
+.short-answer b{color:#111827}
+.short-score{color:var(--muted);font-size:13px;white-space:nowrap}
+
+/* 追加：多选确认按钮 / 填空题空位 / 背诵区答案块 */
+.btn-confirm{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(79,124,255,.25);padding:8px 14px;font-size:13px;border-radius:10px}
+.btn-confirm[disabled]{background:#cbd5e1;color:#fff;box-shadow:none;cursor:not-allowed;transform:none}
+.option.disabled-hint{opacity:.75}
+.blank{display:inline-block;min-width:72px;border-bottom:1.5px dashed #9aa7bd;margin:0 3px;vertical-align:baseline}
+.answer-chip{display:inline-block;margin:4px 6px 0 0;padding:3px 10px;border-radius:999px;background:#eaf0ff;color:#315bdc;font-weight:700;font-size:13px}
+.mem-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.mem-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 16px;box-shadow:0 10px 24px rgba(15,23,42,.05)}
+.mem-q{font-size:15px;line-height:1.8;font-weight:700}
+.mem-a{margin-top:10px;padding:12px 13px;border-radius:14px;background:#f8fafc;border:1px dashed #ccd5e1;color:#334155;font-size:14px;line-height:1.9;white-space:pre-wrap}
+.mem-a b{color:#111827}
+.tag.fill{background:#fff7ed;color:#c2410c}
+.tag.essay{background:#f5f3ff;color:#6d28d9}
+@media (max-width:820px){.mem-card{padding:13px 14px;border-radius:16px}.mem-q{font-size:14px}.mem-a{font-size:13px;padding:11px 12px}}
+@media print{.mem-card{break-inside:avoid;box-shadow:none}}
+
+/* 单选/多选/判断：整行一块（对齐 Linux 题库布局） */
+.grid{grid-template-columns:1fr}
+.section-head{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;padding-left:4px}
+.section-head h2{margin:0;font-size:22px;letter-spacing:.02em}
+.section-head .sec-count{color:var(--muted);font-size:13px}
+.qsection{scroll-margin-top:108px}
+
+/* 判断题：两个选项并排 */
+.card[data-type="判断题"] .options{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.card[data-type="判断题"] .options{grid-template-columns:1fr}}
+
+/* 左侧分区跳转 */
+.jumpnav{position:fixed;left:14px;top:104px;z-index:40;display:flex;flex-direction:column;gap:7px}
+.jumpnav .jump-item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:98px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 8px 20px rgba(15,23,42,.07);color:#334155;font-size:13px;font-weight:700;text-decoration:none;transition:.16s}
+.jumpnav .jump-item b{font-size:11px;font-weight:800;color:#94a3b8;background:#f1f5f9;border-radius:999px;padding:1px 6px}
+.jumpnav .jump-item:hover{border-color:#b9c7ff;color:#315bdc;transform:translateX(2px)}
+.jumpnav .jump-item.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 22px rgba(79,124,255,.32)}
+.jumpnav .jump-item.active b{background:rgba(255,255,255,.24);color:#fff}
+@media (min-width:1420px){.jumpnav{left:calc((100vw - 1180px)/2 - 108px)}}
+@media (max-width:1419px){
+  .jumpnav{position:sticky;top:0;left:auto;flex-direction:row;gap:6px;margin:0 -18px 14px;padding:8px 18px;overflow-x:auto;border-radius:0;border-left:0;border-right:0;background:rgba(255,255,255,.97);box-shadow:0 6px 16px rgba(15,23,42,.06);z-index:14}
+  .jumpnav .jump-item{flex:0 0 auto;min-width:auto;padding:8px 12px}
+  .jumpnav .jump-item:hover{transform:none}
+  .toolbar{position:static}
+  .qsection{scroll-margin-top:64px}
+}
+@media (max-width:640px){
+  h1{font-size:24px}
+  .sub{font-size:13px}
+  .jumpnav{gap:4px;padding:6px}
+  .jumpnav .jump-item{flex:1 1 0;min-width:0;min-height:40px;justify-content:center;padding:8px 4px;font-size:12.5px;gap:0}
+  .jumpnav .jump-item b{display:none}
+  .progress-wrap{min-width:0}
+  .mode-switch{width:100%}
+  .mode-btn{flex:1 1 0}
+  .actions{width:100%;gap:8px}
+  .actions button{flex:1 1 0}
+  .stats{gap:10px;font-size:13px}
+  .pills{gap:8px}
+  .pill{font-size:12px;padding:7px 11px}
+  .btn-confirm{min-height:42px;padding:10px 18px;font-size:14px}
+  .card-foot{gap:8px}
+}
+
+/* 模式切换 / 打乱选项 */
+.mode-switch{display:inline-flex;background:#eef2f9;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex:0 0 auto}
+.mode-btn{border:none;background:transparent;color:#475569;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;font-family:inherit;transition:.16s;white-space:nowrap}
+.mode-btn:hover{color:#315bdc}
+.mode-btn.active{background:#fff;color:var(--brand);box-shadow:0 2px 8px rgba(15,23,42,.12)}
+.mode-hint{display:none;flex:1 1 100%;color:var(--muted);font-size:13px;line-height:1.7;padding-top:2px}
+.app.recite .progress-wrap,.app.recite .actions{display:none}
+.app.recite .mode-hint{display:block}
+.ghost{background:#fff;border:1px solid var(--line);color:#334155;padding:10px 14px;font-size:14px;border-radius:12px;font-family:inherit;cursor:pointer;transition:.18s}
+.ghost:hover{border-color:#b9c7ff;color:#315bdc}
+.app.recite .card{border-color:rgba(22,163,74,.30);background:linear-gradient(180deg,#fff 0%,#fbfffd 100%)}
+.app.recite .card .option.locked:hover{transform:none}
+.card .status.recite{color:var(--ok);font-weight:800}
+.app.recite .option.right{cursor:default}
+
+/* 背诵模式：标绿的正确答案不能被 hover / 触摸态盖掉
+   （base 样式里的 .option.locked:hover 优先级更高，会把绿底刷成白底） */
+.card.recite .option{-webkit-tap-highlight-color:transparent}
+.card.recite .option.right,
+.card.recite .option.right:hover,
+.card.recite .option.right:active,
+.card.recite .option.right:focus,
+.card.recite .option.right:focus-within{background:var(--ok-bg);border-color:rgba(22,163,74,.55)}
+.card.recite .option.right .key{background:rgba(22,163,74,.12);color:#15803d}
+.card.recite .option:not(.right):hover{background:#fff;border-color:var(--line)}
+
+/* ---------- 触屏：去掉点击高亮层，并让 :hover 不在触摸设备上生效 ---------- */
+/* 1) 系统 tap highlight（安卓的蓝/灰块、iOS 的灰闪） */
+*{-webkit-tap-highlight-color:transparent}
+button,.option,.jump-item,.mode-btn,a{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+button,.option,.jump-item,.mode-btn{touch-action:manipulation}
+
+/* 2) 触摸时 :hover 会被「粘住」，配合答题后重绘就成了闪一下，这里统一还原 */
+@media (hover:none),(pointer:coarse){
+  button:hover{transform:none}
+  .option:hover{border-color:var(--line);background:#fff}
+  .option.selected:hover{border-color:#8ba5ff;background:#f7f9ff}
+  .option.locked.right:hover{background:var(--ok-bg);border-color:rgba(22,163,74,.55)}
+  .option.locked.wrong:hover{background:var(--bad-bg);border-color:rgba(220,38,38,.55)}
+  .card.recite .option.right:hover{background:var(--ok-bg);border-color:rgba(22,163,74,.55)}
+  .jumpnav .jump-item:hover{border-color:var(--line);color:#334155;transform:none}
+  .jumpnav .jump-item.active:hover{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 22px rgba(79,124,255,.32)}
+  .mode-btn:hover{color:#475569}
+  .mode-btn.active:hover{color:var(--brand)}
+  .ghost:hover{border-color:var(--line);color:#334155}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div>
+      <h1>电商题库完整练习</h1>
+      <div class="sub">两个模式：<b>刷题模式</b>点选即判、答错显示答案，可随时「打乱选项」换一套选项顺序再刷；<b>背诵模式</b>把单选 / 多选 / 判断的正确答案直接标出来背。填空题和简答题在任何模式下都直接显示答案。</div>
+    </div>
+    <div class="pills">
+      <span class="pill">共 <b id="totalNum">0</b> 题</span>
+      <span class="pill">单选 <b id="singleNum">0</b></span>
+      <span class="pill">多选 <b id="multiNum">0</b></span>
+      <span class="pill">判断 <b id="judgeNum">0</b></span>
+    </div>
+  </header>
+
+  <nav class="jumpnav" id="jumpnav">
+    <a href="#sec-single" class="jump-item">单选题<b>20</b></a>
+    <a href="#sec-multi"  class="jump-item">多选题<b>31</b></a>
+    <a href="#sec-judge"  class="jump-item">判断题<b>76</b></a>
+    <a href="#sec-fill"   class="jump-item">填空题<b>55</b></a>
+    <a href="#sec-short"  class="jump-item">简答题<b>22</b></a>
+  </nav>
+
+  <section class="toolbar">
+    <div class="mode-switch" role="tablist" aria-label="模式切换">
+      <button class="mode-btn active" data-mode="practice" role="tab">刷题模式</button>
+      <button class="mode-btn" data-mode="recite" role="tab">背诵模式</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="stats">
+        <span>已答 <b id="doneCount">0</b></span>
+        <span>正确 <b id="rightCount">0</b></span>
+        <span>错误 <b id="wrongCount">0</b></span>
+        <span>正确率 <b id="rateText">0%</b></span>
+      </div>
+      <div class="bar"><span id="progressBar"></span></div>
+    </div>
+    <div class="actions">
+      <button class="ghost" id="shuffleBtn" title="重新随机单选题和多选题的选项顺序，并清空本轮作答">打乱选项</button>
+      <button class="primary" id="restartBtn">重新开始</button>
+    </div>
+    <div class="mode-hint">背诵模式：单选题、多选题、判断题的正确答案已直接标绿，点上面「刷题模式」可以回去接着答题。</div>
+  </section>
+
+  <section class="qsection" id="sec-single">
+    <div class="section-head"><h2>单选题</h2><span class="sec-count">共 20 题 · 点选即判，选完锁定</span></div>
+    <div id="grid-single" class="grid"></div>
+  </section>
+
+  <section class="qsection" id="sec-multi">
+    <div class="section-head"><h2>多选题</h2><span class="sec-count">共 31 题 · 勾选后点「确认答案」提交</span></div>
+    <div id="grid-multi" class="grid"></div>
+  </section>
+
+  <section class="qsection" id="sec-judge">
+    <div class="section-head"><h2>判断题</h2><span class="sec-count">共 76 题 · 点选即判，选完锁定</span></div>
+    <div id="grid-judge" class="grid"></div>
+  </section>
+
+  <p class="note">提示：重新开始会清空所有已选答案、正确/错误状态，所有题目会重新变成未作答。</p>
+
+  <section class="qsection short-section" id="sec-fill">
+    <div class="short-title">
+      <div>
+        <h2>填空题</h2>
+        <div class="short-sub">共 55 题，答案默认直接显示，方便背诵；不参与上方答题统计。</div>
+      </div>
+      <span class="pill">填空题 <b>55</b></span>
+    </div>
+    <div class="mem-grid">
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 1 · 填空题</span>
+      </div>
+      <div class="mem-q">淘宝网由阿里巴巴集团创立，是亚太地区较大的<span class="blank"></span>平台。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">网络零售</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 2 · 填空题</span>
+      </div>
+      <div class="mem-q">按照商家经营性质、收费标准、入驻标准的不同，可将淘宝网划分为<span class="blank"></span>和<span class="blank"></span>。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">商城店铺</span><span class="answer-chip">集市店铺</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 3 · 填空题</span>
+      </div>
+      <div class="mem-q">天猫店铺类型主要有<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>三种。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">旗舰店</span><span class="answer-chip">专卖店</span><span class="answer-chip">专营店</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 4 · 填空题</span>
+      </div>
+      <div class="mem-q"><span class="blank"></span>是商家以自有品牌（商标为R或TM状态），或由权利人独占性授权，入驻天猫商城开设的店铺。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">旗舰店</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 5 · 填空题</span>
+      </div>
+      <div class="mem-q"><span class="blank"></span>是商家持他人品牌（商标为R或TM状态）授权文件在天猫商城开设的店铺。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">专卖店</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 6 · 填空题</span>
+      </div>
+      <div class="mem-q"><span class="blank"></span>指同一天猫经营大类下经营两个及以上品牌的店铺。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">专营店</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 7 · 填空题</span>
+      </div>
+      <div class="mem-q">集市店分为<span class="blank"></span>和<span class="blank"></span>。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">个人店铺</span><span class="answer-chip">企业店铺</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 8 · 填空题</span>
+      </div>
+      <div class="mem-q">淘宝无线端的有好货，通过<span class="blank"></span>系统向买家个性化展现各类单品。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">千人千面</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 9 · 填空题</span>
+      </div>
+      <div class="mem-q">电子商务概念模型是对现实世界中电子商务活动的一般抽象描述，它由<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>和信息流、资金流、物资流等基本要素构成。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">EC实体</span><span class="answer-chip">电子市场</span><span class="answer-chip">贸易活动</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 10 · 填空题</span>
+      </div>
+      <div class="mem-q">电子商务的任何一笔交易，都包含着四中基本流，分别是<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">物资流</span><span class="answer-chip">资金流</span><span class="answer-chip">信息流</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 11 · 填空题</span>
+      </div>
+      <div class="mem-q">电子商务的主体是<span class="blank"></span>，<span class="blank"></span>是手段。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">商务活动</span><span class="answer-chip">电子信息技术</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 12 · 填空题</span>
+      </div>
+      <div class="mem-q">电子商务将传统的商务流程<span class="blank"></span>、<span class="blank"></span>，以电子的方式替代了实物的方式。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">电子化</span><span class="answer-chip">数字化</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 13 · 填空题</span>
+      </div>
+      <div class="mem-q"><span class="blank"></span>是指企业（包括商家）与企业之间的一种电子商务模式。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">B2B</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 14 · 填空题</span>
+      </div>
+      <div class="mem-q">B2C是<span class="blank"></span>与<span class="blank"></span>之间的一种电子商务模式。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">企业</span><span class="answer-chip">消费者</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 15 · 填空题</span>
+      </div>
+      <div class="mem-q"><span class="blank"></span>是个人与个人之间的一种电子商务交易模式。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">C2C</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 16 · 填空题</span>
+      </div>
+      <div class="mem-q">网络零售包括两种类型，一种是新兴的<span class="blank"></span>，另一种是传统<span class="blank"></span>转到线上模式</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">网上商店</span><span class="answer-chip">商店</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 17 · 填空题</span>
+      </div>
+      <div class="mem-q">网络零售是指交易双方以互联网为媒介进行的商品交易活动，这些产品包括<span class="blank"></span>和<span class="blank"></span>，即商品与服务。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">有形商品</span><span class="answer-chip">无形商品</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 18 · 填空题</span>
+      </div>
+      <div class="mem-q">通常一个店铺中的产品可以划分为<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>四中类型。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">引流款</span><span class="answer-chip">利润款</span><span class="answer-chip">活动款</span><span class="answer-chip">形象款</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 19 · 填空题</span>
+      </div>
+      <div class="mem-q">淘宝集市店分为<span class="blank"></span>和<span class="blank"></span>两种。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">个人店铺</span><span class="answer-chip">企业店铺</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 20 · 填空题</span>
+      </div>
+      <div class="mem-q">注册天猫店铺时，审核阶段包括<span class="blank"></span>、资质审核初审及资质审核复审三次审核。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">品牌评估</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 21 · 填空题</span>
+      </div>
+      <div class="mem-q">天猫店铺开通后，商家需要在<span class="blank"></span>天内完成锁定/缴纳保证金操作，如未能按时完成，此次申请将失效。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">15</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 22 · 填空题</span>
+      </div>
+      <div class="mem-q">品牌旗舰店是指的商家以<span class="blank"></span>（商标为R或TM状态），或由权利人独占性授权，入驻天猫开设的店铺。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">自有品牌</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 23 · 填空题</span>
+      </div>
+      <div class="mem-q">刚开通淘宝店铺时，可以上传<span class="blank"></span>个宝贝。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">100</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 24 · 填空题</span>
+      </div>
+      <div class="mem-q">淘宝旺铺分为<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>三个版本。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">基础版</span><span class="answer-chip">专业版</span><span class="answer-chip">智能版</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 25 · 填空题</span>
+      </div>
+      <div class="mem-q">淘宝旺铺基本版免费，专业版<span class="blank"></span>以下店家免费，其他付费使用。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">一钻</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 26 · 填空题</span>
+      </div>
+      <div class="mem-q">旺铺专业版模板结构多为<span class="blank"></span>通栏布局，拥有图片轮播和背景图，能够实现全屏效果。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">950px</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 27 · 填空题</span>
+      </div>
+      <div class="mem-q">淘宝支持的店招图片格式为<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">GIF</span><span class="answer-chip">JPG</span><span class="answer-chip">PNG</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 28 · 填空题</span>
+      </div>
+      <div class="mem-q">一般来说，自定义店招尺寸为<span class="blank"></span>或1920px×150px。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">1920px×120px</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 29 · 填空题</span>
+      </div>
+      <div class="mem-q">店铺首页导航装修主要包括设置<span class="blank"></span>和设置<span class="blank"></span>两部分。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">导航条</span><span class="answer-chip">分类导航按钮</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 30 · 填空题</span>
+      </div>
+      <div class="mem-q">图片轮播模块有<span class="blank"></span>和<span class="blank"></span>两种样式。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">常规轮播</span><span class="answer-chip">全屏轮播</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 31 · 填空题</span>
+      </div>
+      <div class="mem-q">网店客服的工作内容非常多，主要包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、销售统计等。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">销售接待</span><span class="answer-chip">订单处理</span><span class="answer-chip">售后服务</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 32 · 填空题</span>
+      </div>
+      <div class="mem-q">网店客服的工作意义主要表现在<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>等。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">提高转化率</span><span class="answer-chip">维系老顾客</span><span class="answer-chip">塑造店铺形象</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 33 · 填空题</span>
+      </div>
+      <div class="mem-q">要想成为一名合格的网店客服，需要掌握的技能和知识包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、物流快递以及在线工具的使用等。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">基本素质</span><span class="answer-chip">产品知识</span><span class="answer-chip">店铺活动</span><span class="answer-chip">支付流程和规则</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 34 · 填空题</span>
+      </div>
+      <div class="mem-q">网店客服需要掌握店铺的<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>等相关信息。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">活动类型</span><span class="answer-chip">活动条件</span><span class="answer-chip">活动话术</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 35 · 填空题</span>
+      </div>
+      <div class="mem-q">客服首次登录千牛工作台时，需要设置账号基本信息。设置用户头像时通常将<span class="blank"></span>设为头像，传递企业品牌形象。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">店铺logo</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 36 · 填空题</span>
+      </div>
+      <div class="mem-q">客服账号快捷回复设置包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>等几方面。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">自动回复设置</span><span class="answer-chip">快捷短语</span><span class="answer-chip">机器人回复</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 37 · 填空题</span>
+      </div>
+      <div class="mem-q">千牛软件的功能虽然非常丰富，但对于网店客服来说，应用最多的是<span class="blank"></span>。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">千牛接待中心</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 38 · 填空题</span>
+      </div>
+      <div class="mem-q">等待买家付款时，客服需要执行的操作是<span class="blank"></span>、<span class="blank"></span>或<span class="blank"></span>。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">等待买家付款</span><span class="answer-chip">修改价格</span><span class="answer-chip">关闭交易</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 39 · 填空题</span>
+      </div>
+      <div class="mem-q">网店客服针对客户关系管理方面做的主要工作包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>等几方面。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">收集客户数据</span><span class="answer-chip">设置会员等级</span><span class="answer-chip">会员分析</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 40 · 填空题</span>
+      </div>
+      <div class="mem-q">网店客户关系管理主要在店铺后台<span class="blank"></span>进行管理。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">客户运营平台</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 41 · 填空题</span>
+      </div>
+      <div class="mem-q">网店客服绩效管理的基本原则包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">一致性原则</span><span class="answer-chip">公开透明原则</span><span class="answer-chip">沟通原则</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 42 · 填空题</span>
+      </div>
+      <div class="mem-q">简单而言，网店客服绩效考核内容主要包括<span class="blank"></span>、<span class="blank"></span>以及<span class="blank"></span>几方面。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">工作业绩</span><span class="answer-chip">工作能力</span><span class="answer-chip">工作态度</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 43 · 填空题</span>
+      </div>
+      <div class="mem-q">一般来说，网店客服的工作流程可以分为<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>几方面。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">售前客服</span><span class="answer-chip">售中客服</span><span class="answer-chip">售后客服</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 44 · 填空题</span>
+      </div>
+      <div class="mem-q">从买家进店到付款的整个流程都属于售前客服的范畴，包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>等内容。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">进店问候</span><span class="answer-chip">介绍商品</span><span class="answer-chip">与买家沟通</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 45 · 填空题</span>
+      </div>
+      <div class="mem-q">网店客服售中服务的内容主要包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">订单处理</span><span class="answer-chip">物流配送</span><span class="answer-chip">订单跟踪</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 46 · 填空题</span>
+      </div>
+      <div class="mem-q">网店客服售后服务的内容非常多，主要包括<span class="blank"></span>、<span class="blank"></span>等。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">退换货处理</span><span class="answer-chip">中差评处理</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 47 · 填空题</span>
+      </div>
+      <div class="mem-q">电子商务物流又称<span class="blank"></span>，是按照买卖双方的需要设置物流中转站，对商品进行<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>及<span class="blank"></span>等相关的物流管理体系。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">电商物流</span><span class="answer-chip">保管</span><span class="answer-chip">配送</span><span class="answer-chip">发货</span><span class="answer-chip">退货</span><span class="answer-chip">信息服务</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 48 · 填空题</span>
+      </div>
+      <div class="mem-q">电子商务中的任何一笔交易都包含着几种基本的“流”，即<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">信息流</span><span class="answer-chip">商流</span><span class="answer-chip">资金流</span><span class="answer-chip">物流</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 49 · 填空题</span>
+      </div>
+      <div class="mem-q">目前的网店物流模式主要有４种，分别是<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span></div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">ＥＭＳ快递模式</span><span class="answer-chip">网站自建物流模式</span><span class="answer-chip">快递模式</span><span class="answer-chip">物流托运模式</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 50 · 填空题</span>
+      </div>
+      <div class="mem-q">影响网店物流选择的主要因素包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>几方面。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">快递价格</span><span class="answer-chip">发货速度</span><span class="answer-chip">服务质量</span><span class="answer-chip">快递安全</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 51 · 填空题</span>
+      </div>
+      <div class="mem-q">淘宝网店的物流信息在卖家中心<span class="blank"></span>模块进行设置，主要包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>等内容。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">物流管理</span><span class="answer-chip">发货</span><span class="answer-chip">物流工具</span><span class="answer-chip">物流服务</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 52 · 填空题</span>
+      </div>
+      <div class="mem-q">淘宝网店物流工具是指卖家对<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>进行设置。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">物流服务商</span><span class="answer-chip">运费模板</span><span class="answer-chip">地址库</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 53 · 填空题</span>
+      </div>
+      <div class="mem-q">简单来说，仓储管理的内容主要包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>以及<span class="blank"></span>等一系列管理工作。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">商品入库</span><span class="answer-chip">商品包装</span><span class="answer-chip">出库管理</span><span class="answer-chip">物流跟踪</span><span class="answer-chip">货物维护</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 54 · 填空题</span>
+      </div>
+      <div class="mem-q">货物在运输过程中，可能出现的问题有<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>等。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">货物丢失</span><span class="answer-chip">货物破损</span><span class="answer-chip">货物滞留</span></div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag fill">原题号 55 · 填空题</span>
+      </div>
+      <div class="mem-q">网店仓储部门人员组织包括<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>、<span class="blank"></span>等。</div>
+      <div class="mem-a"><b>参考答案：</b><br><span class="answer-chip">仓库主管</span><span class="answer-chip">仓库管理员</span><span class="answer-chip">审单／发货专员</span><span class="answer-chip">仓库管理员</span></div>
+    </article>
+    </div>
+  </section>
+
+  <section class="qsection short-section" id="sec-short">
+    <div class="short-title">
+      <div>
+        <h2>简答题</h2>
+        <div class="short-sub">共 22 题，参考答案默认直接显示，不参与上方答题统计。</div>
+      </div>
+      <span class="pill">简答题 <b>22</b></span>
+    </div>
+    <div class="mem-grid">
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 1 · 简答题</span>
+      </div>
+      <div class="mem-q">电子商务有广义和狭义之分，请简述广义的电子商务概念。</div>
+      <div class="mem-a"><b>参考答案：</b><br>广义的电子商务概念是指使用各种电子工具在全球范围内进行的商务活动，这些工具除了包括初级电子工具，如电报、电话、广播、电视、传真、计算机和计算机网络，还包括NII（国家信息基础结构——信息高速公路）、GII（全球信息基础结构）和Internet等现代系统。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 2 · 简答题</span>
+      </div>
+      <div class="mem-q">电子商务的任何一笔交易，都包含着三种基本流，请对这三种基本流进行基础介绍。</div>
+      <div class="mem-a"><b>参考答案：</b><br>• 信息流既包括商品信息的提供、促销营销、技术支持、售后服务等内容，也包括诸如询价单、报价单、付款通知单、转帐通知单等商业贸易单证，还包括交易方的支付能力，支付信誉、中介信誉等；
+• 资金流主要是指资金的转移过程，包括付款、转帐、兑换等过程；
+• 物资流主要是指商品和服务的配送和传输渠道，对于大多数商品和服务来说，物流可能仍然经由传统的经销渠道；然而对有些商品和服务来说，可以直接以网络传输的方式进行配送，如各种电子出版物、信息咨询服务、有价信息等。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 3 · 简答题</span>
+      </div>
+      <div class="mem-q">批发市场进货的优点有哪些？</div>
+      <div class="mem-a"><b>参考答案：</b><br>批发市场进货的优点主要有以下几点：
+（1）批发市场价格比较便宜，卖家能够亲身接触到商品；
+（2）本地货源成本低，可以节约部分运输和仓储成本；
+（2）商品款式丰富，可选择范围更大；
+（3）进货时间和进货量自由，补货时间短；</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 4 · 简答题</span>
+      </div>
+      <div class="mem-q">网店市场定位是开店前的重要步骤，请简要介绍网店市场定位的几个步骤。</div>
+      <div class="mem-a"><b>参考答案：</b><br>（1） 了解店铺优势
+寻找自己店铺拥有哪些别人没有的优势，比如店铺有价格低廉，供应稳定的货源，能够以比竞争者更低的价格销售相同质量的产品，或以相同的价格水平销售更高质量的产品，这就是优势；再比如，店铺客服的沟通能力强，能够很快得到顾客的信任，在较短的时间尽可能达成更多的交易，这也是优势；此外，还有店铺资金充足，在与供货商交易时，能够有更强的议价能力，这也是一种优势。
+（2） 了解产品优势
+通过市场调查和对店铺商品进行分析，确定商品的优势所在。一个商品通常是多个因素的综合反映，包括性能、结构、成分、包装、款式、质量、品牌、售后服务等，通过综合分析，了解自己经营商品的优势，并将其作为产品核心卖点进行重点推广。
+（3） 分析竞争对手
+通过浏览竞争对手的店铺、查看网上竞争者的交易现状来分析竞争者，确定他们的商品卖点、价格、销售额等，把自己的网店与竞争对手综合比较分析，从而发掘自己的优势所在。
+（4） 结合优势，选择定位
+综合分析各方面因素之后，可以为自己的店铺确定一个最终的市场定位了。比如，卖家有低价的进货渠道，经营的商品知名度较高，消费者对该商品的购买意向明确，而竞争者普遍交易量小，这种情况下，卖家便可以把自己的网店定位为品牌折扣店。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 5 · 简答题</span>
+      </div>
+      <div class="mem-q">常见的网店市场定位策略有哪些？</div>
+      <div class="mem-a"><b>参考答案：</b><br>（1） 与竞争对手“迎头定位”
+“迎头定位”就是企业选择靠近于市场现有强者企业产品的附近或与其重合的市场位置，与强者企业采用大体相同的营销策略，与其争夺同一个市场。有时候，与竞争对象迎头定位的方式是一种危险战术，很容易导致失败，但不少卖家认为，这是一种更能激励自己奋发上进的定位策略。虽然有风险，但一旦成功就会取得巨大的市场优势，产生高额利润和知名度。新手卖家如果要实行迎头定位，必须知己知彼，尤其要清楚自己的实力。如果选择的对手实力很强，那么在竞争中不一定非要压垮对手，能够与其平分秋色已经就是很大的成功了。
+（2） 避开竞争对手
+这是一种避开强有力的竞争对手的市场定位策略，卖家采用这种避开强有力竞争对手的策略，其好处是能够迅速在市场上站稳脚跟，并能在目标顾客群心目中快速树立起自己网店的形象。由于这种定位方式市场风险比较小，成功率较高，所以大多数新手卖家都会采用这种竞争策略。
+（3） 卖不掉的商品可以二次定位
+通常来说，这种策略是对销路少、市场反应差的商品进行二次定位，旨在摆脱困境，重新获得增长与活力。困境的产生可能是决策失误引起的，也可能是竞争对手反击或出现新的竞争对手造成的，还有可能是因为商品意外地扩大了销售范围而引起的。例如，目标市场为青年人的某款服装却在中老年顾客中流行，这时就需要重新定位。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 6 · 简答题</span>
+      </div>
+      <div class="mem-q">在阿里巴巴进货时需要考虑哪些因素？</div>
+      <div class="mem-a"><b>参考答案：</b><br>1、店铺维度
+店铺维度主要从“货描相符”、“响应速度”、“发货速度”、“回头率”四方面进行考察，如该店铺的前三项数据均显示绿色（表示下降）且回头率较低，这样的店铺可以直接排除掉。除此之外，卖家在和厂家合作时，有些厂家会要求卖家交押金、首次要定货起批量较高以及不支持7天退货服务等，这类店铺也可以直接排除掉。
+2、单品维度
+单品维度主要看产品的成本价以及详情页内容，优先选择成本价较低且详情页图片效果比较好的产品，另外成本价并不是越低越好，价格太低的产品质量和工艺影响店铺口碑和产品销售。初步了解之后可根据具体的产品去找客服咨询，正式咨询的时候就可以知道这家店铺客服的实际响应速度，如果首次响应时间超过10分钟未回复，除非产品或成本真的比较有优势，不然这种商家可以考虑排除掉。因为客服响应速度很慢的话，那么后续的合作也不会太顺利。
+除上述提到的两方面外，卖家在阿里巴巴批发网站寻找货源时，还需要注意以下几点。
+（1）查看供货商的资质、联系方式、厂家信息等；
+（2）查看供货商的“诚信通”年份，诚信指数高的商家信任度更高；
+（3）查看商品的图片、销售量及评价，可尝试少量订货，了解其供货速度。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 7 · 简答题</span>
+      </div>
+      <div class="mem-q">请简述一下品牌旗舰店的相关资质要求。</div>
+      <div class="mem-a"><b>参考答案：</b><br>旗舰店有以下三种情景：
+1、经营一个自有品牌商品的旗舰店；
+2、经营多个自有品牌商品且各品牌归同一实际控制人。
+3、卖场型品牌所有者开设的旗舰店；其中2、3两种类型旗舰店（仅限天猫主动邀请入驻）。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 8 · 简答题</span>
+      </div>
+      <div class="mem-q">请简述一下品牌专卖店的资质要求。</div>
+      <div class="mem-a"><b>参考答案：</b><br>专卖店有以下几种情形：
+1、经营一个授权销售品牌商品的专卖店；
+2、经营多个授权销售品牌的商品且各品牌归同一实际控制人的专卖店；</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 9 · 简答题</span>
+      </div>
+      <div class="mem-q">网店店招的作用有哪些？</div>
+      <div class="mem-a"><b>参考答案：</b><br>店招的基本功能是以图形传达信息，也是淘宝网店特色和内涵的集中体现。它的功能不只是突出显示店名、装饰店铺这么简单，一个好的店标图片可以让消费者在流量淘宝网时体会店主的良苦用心，同时还会对淘宝网产生比较深刻的印象，从而增加交易的可能性。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 10 · 简答题</span>
+      </div>
+      <div class="mem-q">淘宝店铺装修并不是随心所欲，需要循序一定的规则，请简要概述店招装修的规则。</div>
+      <div class="mem-a"><b>参考答案：</b><br>（1）淘宝支持的店招图片格式为GIF、JPG、PNG。
+（2）店招图片的默认尺寸为950px×120px，大于该尺寸的部分将被裁减掉。自定义尺寸可以制作成全屏通栏的尺寸，即1920px×150px。
+（3）淘宝店招的图片大小不能超过100KB。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 11 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下网店客服工作有哪些意义？</div>
+      <div class="mem-a"><b>参考答案：</b><br>网店客服工作的意义主要表现在以下几方面。
+１.提高转化率
+买家在网购时，可能会产生各种问题，而网店客服的工作就是及时地解决买家问题，消除买家在购物过程中的疑虑，促成买家下单交易，从而提升店铺商品的转化率；
+２.维系老顾客
+维系好老顾客成为网店长期占领市场的重要营销策略之一。网店客服通过与买家沟通，给买家带来高质量的购物体验，让买家收藏店铺，进而成为店铺会员或老顾客。
+３.塑造店铺形象
+对于网店客服来说，在树立店铺形象方面扮演了重要的角色，例如三只松鼠天猫店铺的客服，那句独有的“主人，请问你有什么具体问题呢？”成为店铺特有的标识。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 12 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下网店客服绩效管理的工作流程？</div>
+      <div class="mem-a"><b>参考答案：</b><br>网店客服绩效管理的工作流程主要包括以下几方面：
+１.制定绩效计划
+绩效计划的制定依赖于店铺管理人员和客服人员的沟通，店铺管理人员要提供关于店铺发展目标和对客服人员的工作期望、工作要求、考核标准及绩效管理目的、方法等信息。
+２.绩效监控
+绩效监控实际上就是贯彻、实施绩效计划的过程，主要工作是关注客服人员的绩效信息，与客服人员就工作绩效进行持续不断的沟通、指导、帮助客服人员提高工作效率。
+３.绩效考核
+客服绩效考核的具体实施者，必须对绩效考核的目标、标准及被考核的客服人员有全面的了解，以便识别完成工作所必须的关键行为。
+４.绩效考核
+绩效考核只是手段，不是目的。网店客服绩效管理的真正目的在于了解网店客服工作真实价值，采取有效措施促进客服人员的工作行为朝着店铺期望方向改进。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 13 · 简答题</span>
+      </div>
+      <div class="mem-q">简要介绍下网店客服售前工作内容。</div>
+      <div class="mem-a"><b>参考答案：</b><br>从买家进店到付款的整个流程都属于售前服务的范畴，包括进店问候、介绍商品、与买家沟通等内容。
+１.进店问候
+进店问候即网店客服主动问候进店咨询的买家。通常来说，网店客服首次与买家沟通时，一般会设置短语自动回复，不但可以提高旺旺的回复速度，而且不会因为买家久等而造成顾客流失。
+２.介绍商品
+客服人员必须掌握商品的专业性知识和行业相关知识，了解同类产品信息和店铺促销活动信息。此外，还需要根据买家提出的要求，向买家推荐店铺的产品或者推荐搭配商品等。
+３.与买家沟通
+为了提高转化率，促成买家下单。因此，网店客服需要掌握与不同类型买家打交道的沟通技巧，注意提炼自己的营销话术，针对不同类型的买家开展精准营销。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 14 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下网店客服售中服务的工作内容。</div>
+      <div class="mem-a"><b>参考答案：</b><br>网店客服售中服务的内容主要包括订单处理、物流配送以及订单跟踪，具体介绍如下。
+1.订单处理
+订单处理主要是指对买家订单信息进行核对，确认买家填写的订单信息准确无误，以免发生发错货物或者发错地址等问题。
+2.物流配送
+物流配送即网店客服联系快递公司揽件并将商品按买家填写地址寄送给买家。需要注意的是，物流信息要填写正确和完整。
+3.订单跟踪
+货物发出之后，网店客服还应及时地跟进物流信息，提醒买家早点签收货物，并引导买家给予好评，提升宝贝排名。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 15 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下网店售后客服如何处理买家退换货问题。</div>
+      <div class="mem-a"><b>参考答案：</b><br>通常来说，买家申请退换货时主要有退货、换货以及折价三种情况，每种情况的具体处理方式如下：
+１.退货
+当买家收到商品后，对于商品不满意时，可以申请退换货服务。申请退货时，卖家首先要了解下买家退货的原因，以及是否符合退货的要求，确认后再将卖家的退货地址发给用户。
+２.换货
+当买家觉得商品的尺寸、颜色等不合适时，会申请换货处理服务。客服需要先确定商品是否符合换货要求，是否影响商品的二次销售。如果符合换货要求，提供给用户换货的地址，并请买家告知物流凭证，收到买家退还回的货物再换货发回去。
+３.折价
+折价是指当买家签收货物后对商品不满意或者商品存在瑕疵时，会向卖家反映商品情况，此事客服需要和买家协商处理，客服人员可以根据商品具体情况和买家协商是否折价、折价多少等，买家同意折价后客服需向买家退还相应的费用。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 16 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下网店客服如何处理买家中差评。</div>
+      <div class="mem-a"><b>参考答案：</b><br>网店客服在处理中差评时需要遵循一定的流程和方法，具体介绍如下。
+１.耐心倾听，真诚道歉
+当买家向客服反映商品问题时，客服首先应耐心倾听买家的抱怨，真诚的向买家道歉，并向买家详细的解释原因，解除买家对于店铺的误解。
+２.提出完善的解决方案
+客服在遇到买家投诉时，应当立即着手处理，尽快提出合理的解决方案，如退换货、折价、送赠品等，尽量给买家一个满意的答复。
+３.引导买家修改中差评
+已经收到买家中差评之后，客服人员需主动联系买家，向买家诚恳道歉并了解差评的原因。通过与买家协商沟通，客服向买家提出令双方都满意的解决方案，为买家退换货或者折价。其次，恳请买家修改中差评。当然，如果是买家责任的话，也需要客服人员真诚的和买家沟通，恳请其修改中差评。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 17 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下电子商务与物流之间的关系。</div>
+      <div class="mem-a"><b>参考答案：</b><br>电子商务与物流之间相互促进相互影响，一方面，电子商务推动物流产业加速发展；另一方面物流早已成为电子商务的重要组成部分。具体介绍如下：
+１.电子商务推动物流产业加速发展
+电子商务为物流创造一个虚拟空间，可使物流实现电子化实时控制，促进了物流技术和物流管理水平的提高，从而改变了物流企业对物流的组织和管理。
+２.物流成为电子商务的重要组成部分
+物流过程实质是商品或服务的流动过程，具体指运输、存储、配送、装卸和物流信息管理等活动，缺少了物流，电子商务的过程就不完整。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 18 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下国内电子商务物流的发展概况。</div>
+      <div class="mem-a"><b>参考答案：</b><br>目前来说，国内电商物流的发展现状主要表现为以下几方面。
+１.发展规模不断扩大
+近年来，在我国电子商务快速发展的形势下，我国电商物流行业迎来发展黄金期，业务量持续高速增长，电商物流业务量占据全球首位。
+2.信息技术应用广泛
+电商物流企业的信息化、智能化进程日益加快，智慧物流逐步落地。
+3.深度融入经济转型升级
+电商物流企业深度融入经济转型升级，与经济关联度不断增强。企业主体从快递、邮政、运输、仓储等向生产流通行业扩展，并加快与电子商务企业相互渗透融合。
+4.跨境电商物流快速发展
+随着国际货运价格低位保持和居民消费水平不断提高，国内对跨境电子商务需求持续增长，跨境电商物流持续快速发展。
+5.农村电商物流成为新热点
+依托飞速发展的农村电商，农村电商物流规模也显著增长。据中国物流与采购联合会数据，2017年7月我国农村电商物流业务量同比去年增长40.2%，服务范围、服务速度、周转速度、服务满意度均有所提升，表现出农村电商物流市场培育与拓展齐头并进，量质齐行的局面。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 19 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下国内电子商务物流的发展面临的问题。</div>
+      <div class="mem-a"><b>参考答案：</b><br>电商物流在快速发展的同时，同样也面临着一些亟需解决的问题，主要有以下几方面。
+１.电子商务物流发展不平衡影响电子商务的深入开展；
+受区域性影响，物流业发展不平衡，电商物流发展呈现东、中、西部差异。区域差异影响了商品流通规模，在一定程度上制约了社会化物流体系建设，不利于电商物流渠道的拓展。
+２.物流企业竞争激烈，影响行业健康有序发展
+电商物流业务迅速增长的同时，面临着企业经营模式单一、低价竞争、同质化发展等问题。
+３.最后一公里落地难导致网络难以全面铺开。由于配送情境复杂、技术设备人员和相关标准缺失等因素，从物流分拣中心到客户手中最后一公里物流需要大量临时物流决策，作业难以统一化、规模化管理，同时成本高、效果不佳。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 20 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下网店使用快递模式的优缺点。</div>
+      <div class="mem-a"><b>参考答案：</b><br>快递模式是目前淘宝网、天猫商城等电商平台卖家使用最多的一种物流发货方式，快递的发货速度快，价格灵活，支持上门取货和送货上门服务，同时还可以通过网络跟踪商品物流信息，给买卖双方带来便利。随着物流行业的快速发展，现在的民营快递公司越来越多，服务质量也有了很大提升。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 21 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下影响网店物流选择的因素有哪些。</div>
+      <div class="mem-a"><b>参考答案：</b><br>简单来说，卖家在选择发货的快递时需要考虑的因素主要包括以下几点。
+１.快递价格
+快递价格与商品成本息息相关，但也决不能一味盲目地以低价位标准，如果低价的物流服务是以低质量的物流服务为代价，那么卖家将得不偿失。因此店铺仓储管理人员在发货前应当先了解下各个快递公司快递服务提供的报价。
+２.发货速度
+卖家在选择快递公司时，一定要注意快递的发货速度，首先自己的发货速度要快。其次，快递公司揽件和发货的速度要快。此外，卖家还应当考虑发货地址与附近快递网点之间的距离。
+３.服务质量
+卖家在选择快递公司时，最好亲自考察并对比所在区域的快递服务质量，选择服务质量比较高的快递公司。
+４.快递安全
+为了保证商品完好无损的送达客户手中，卖家在选择快递服务时，可以为商品购买保险，对于贵重物品应当做报价处理。此外，卖家在包装货物时要加强安全防护措施，可以在箱子上标注轻拿轻放等字样，叮嘱快递公司注意保护货物等。</div>
+    </article>
+    <article class="mem-card">
+      <div class="card-head">
+        <span class="tag essay">原题号 22 · 简答题</span>
+      </div>
+      <div class="mem-q">请简要概述下网店仓储部门人员的工作内容。</div>
+      <div class="mem-a"><b>参考答案：</b><br>仓储部门人员组织包括仓库主管、审单/发货专员、仓库管理员等，他们的工作职能和作用各不相同，具体介绍如下。
+１.仓库主管
+仓库主管是仓储部门的主要负责人，其主要工作是定期计算库存商品数量及仓库存储状况，保持账目清楚。定期对仓库产品进行盘点，做好库存监控，对于库存数量较少、生产日期临近或不生产的产品要及时告知运营部门，协商解决。
+２.审单、发货专员
+一般来说，对于中小卖家来说，仓库的工作人员较少，因此审单和发货工作多由一人或几人一起负责。审单员主要职责是快速审单、整理并打印订单及时的交给仓库管理员拣货配货。此外，配合售后、售前客服核对订单信息是否一致并打印订单。发货员的主要工作是根据订单信息，负责对来往货物的检查验收，确认产品名称、数量正确无误后入库。
+３.仓库管理员
+仓库管理员主要职责是管理仓库货品摆放以及对仓库库位的合理规划。具体来说，仓库管理员的工作内容包括整理发货订单并分类，核对订单信息，对订单进行配货。</div>
+    </article>
+    </div>
+  </section>
+
+</div>
+
+<script id="quiz-data" type="application/json">{"meta": {"total": 127, "single": 20, "multi": 31, "judge": 76, "blank": 55, "short": 22}, "questions": [{"num": 1, "type": "单选题", "question": "淘宝网在哪一年由阿里巴巴创立。（）", "options": [{"key": "A", "text": "2001"}, {"key": "B", "text": "2003"}, {"key": "C", "text": "2004"}, {"key": "D", "text": "2005"}], "answer": "B", "correctIdx": [1], "id": 1, "multi": false}, {"num": 2, "type": "单选题", "question": "下列关于电子商务的说法正确的是（）。", "options": [{"key": "A", "text": "电子商务的本质是技术"}, {"key": "B", "text": "电子商务就是建网店"}, {"key": "C", "text": "电子商务是泡沫"}, {"key": "D", "text": "电子商务本质是商务"}], "answer": "D", "correctIdx": [3], "id": 2, "multi": false}, {"num": 3, "type": "单选题", "question": "实现电子商务的前提条件是。（）", "options": [{"key": "A", "text": "信息"}, {"key": "B", "text": "人才"}, {"key": "C", "text": "物流"}, {"key": "D", "text": "电子信息技术"}], "answer": "D", "correctIdx": [3], "id": 3, "multi": false}, {"num": 4, "type": "单选题", "question": "下列选项中，不属于B2C模式的电子商务平台是。（）", "options": [{"key": "A", "text": "京东商城"}, {"key": "B", "text": "淘宝网"}, {"key": "C", "text": "天猫商城"}, {"key": "D", "text": "聚美优品"}], "answer": "B", "correctIdx": [1], "id": 4, "multi": false}, {"num": 5, "type": "单选题", "question": "下列选项中，属于阿里巴巴批发网站的优势？", "options": [{"key": "A", "text": "商品种类单一"}, {"key": "B", "text": "平台技术欠缺"}, {"key": "C", "text": "服务措施完善，交易过程标准化"}, {"key": "D", "text": "评价体系不合理"}], "answer": "C", "correctIdx": [2], "id": 5, "multi": false}, {"num": 6, "type": "单选题", "question": "网上开店最基本的硬件条件不包括。（）", "options": [{"key": "A", "text": "电脑一台（可以上网）"}, {"key": "B", "text": "手机一部"}, {"key": "C", "text": "数码相机一台"}, {"key": "D", "text": "在当地工商部门注册"}], "answer": "D", "correctIdx": [3], "id": 6, "multi": false}, {"num": 7, "type": "单选题", "question": "一个淘宝会员能在淘宝开几家店铺？（）", "options": [{"key": "A", "text": "三家"}, {"key": "B", "text": "一家"}, {"key": "C", "text": "两家"}, {"key": "D", "text": "没限制"}], "answer": "B", "correctIdx": [1], "id": 7, "multi": false}, {"num": 8, "type": "单选题", "question": "目前支付宝实名认证不支持的身份证件是。（）", "options": [{"key": "A", "text": "身份证"}, {"key": "B", "text": "护照"}, {"key": "C", "text": "户口"}, {"key": "D", "text": "军官证"}], "answer": "D", "correctIdx": [3], "id": 8, "multi": false}, {"num": 9, "type": "单选题", "question": "淘宝卖家的基本义务是什么？（）", "options": [{"key": "A", "text": "24小时发货义务"}, {"key": "B", "text": "无条件退换货义务"}, {"key": "C", "text": "包邮义务"}, {"key": "D", "text": "商品如实描述义务"}], "answer": "D", "correctIdx": [3], "id": 9, "multi": false}, {"num": 10, "type": "单选题", "question": "请选择商品没有放错类目的情况。（）", "options": [{"key": "A", "text": "女表放在男表下"}, {"key": "B", "text": "手表盒放在男表下"}, {"key": "C", "text": "表带放在手表配件下"}, {"key": "D", "text": "项链放在戒指下"}], "answer": "C", "correctIdx": [2], "id": 10, "multi": false}, {"num": 11, "type": "单选题", "question": "以下选项中，不可能导致宝贝上架失败的原因是。（）", "options": [{"key": "A", "text": "宝贝图片存在盗链"}, {"key": "B", "text": "宝贝属性没有填写"}, {"key": "C", "text": "宝贝品牌没有填写"}, {"key": "D", "text": "与其他宝贝上架时间重复"}], "answer": "D", "correctIdx": [3], "id": 11, "multi": false}, {"num": 12, "type": "单选题", "question": "在商品标题中”女鞋“和”数码相机“都属于哪一类关键词？（）", "options": [{"key": "A", "text": "品牌"}, {"key": "B", "text": "属性"}, {"key": "C", "text": "促销"}, {"key": "D", "text": "评价"}], "answer": "B", "correctIdx": [1], "id": 12, "multi": false}, {"num": 13, "type": "单选题", "question": "女装/女士精品类目下，以下商品发布在正确的二三类目下的是？（ ）", "options": [{"key": "A", "text": "带帽套头卫衣发布在开衫下"}, {"key": "B", "text": "披肩发布在短外套下"}, {"key": "C", "text": "休闲女士中裤发布在七分裤下"}, {"key": "D", "text": "抹胸型礼服发布在一字肩下"}], "answer": "B", "correctIdx": [1], "id": 13, "multi": false}, {"num": 14, "type": "单选题", "question": "下面哪一个不是淘宝助理具有的功能？（）", "options": [{"key": "A", "text": "上传商品"}, {"key": "B", "text": "批量下载宝贝"}, {"key": "C", "text": "编辑交易"}, {"key": "D", "text": "退款"}], "answer": "D", "correctIdx": [3], "id": 14, "multi": false}, {"num": 15, "type": "单选题", "question": "以下哪种情况属于类目错放？（）", "options": [{"key": "A", "text": "碗放在餐具类目"}, {"key": "B", "text": "叉、勺放在餐具类目"}, {"key": "C", "text": "不锈钢蒸锅放在餐具类目"}, {"key": "D", "text": "碟子、盘子放在餐具类目"}], "answer": "C", "correctIdx": [2], "id": 15, "multi": false}, {"num": 16, "type": "单选题", "question": "淘宝对卖家发布商品的数量有什么限制？（）", "options": [{"key": "A", "text": "信用等级高就没有限制"}, {"key": "B", "text": "有限制，有些情况可能一件都不可以发布"}, {"key": "C", "text": "完全没限制"}, {"key": "D", "text": "有限制，但至少可以发100件"}], "answer": "D", "correctIdx": [3], "id": 16, "multi": false}, {"num": 17, "type": "单选题", "question": "淘宝旺铺专业版费用是（）一个月。", "options": [{"key": "A", "text": "20"}, {"key": "B", "text": "30"}, {"key": "C", "text": "50"}, {"key": "D", "text": "90"}], "answer": "C", "correctIdx": [2], "id": 17, "multi": false}, {"num": 18, "type": "单选题", "question": "如果未购买淘宝的基础模板的话，那么使用的模板是？（）", "options": [{"key": "A", "text": "左右分栏"}, {"key": "B", "text": "上下分栏"}, {"key": "C", "text": "前后分栏"}, {"key": "D", "text": "高低分栏"}], "answer": "A", "correctIdx": [0], "id": 18, "multi": false}, {"num": 19, "type": "单选题", "question": "在装修淘宝店铺时，店招的高度一般为（）个像素。", "options": [{"key": "A", "text": "80"}, {"key": "B", "text": "100"}, {"key": "C", "text": "150"}, {"key": "D", "text": "200"}], "answer": "C", "correctIdx": [2], "id": 19, "multi": false}, {"num": 20, "type": "单选题", "question": "常见的banner图布局形式不包括哪一种？", "options": [{"key": "A", "text": "右图左字构图"}, {"key": "B", "text": "左图右字构图"}, {"key": "C", "text": "俩边图中间字构图"}, {"key": "D", "text": "全屏文字构图"}], "answer": "D", "correctIdx": [3], "id": 20, "multi": false}, {"num": 1, "type": "多选题", "question": "电子商务的特点有哪些？（）", "options": [{"key": "A", "text": "不受时间和空间的控制"}, {"key": "B", "text": "成本低，效率高"}, {"key": "C", "text": "信息传递更快捷"}, {"key": "D", "text": "交易的中间环节少"}], "answer": "ABCD", "correctIdx": [0, 1, 2, 3], "id": 21, "multi": true}, {"num": 2, "type": "多选题", "question": "凯乐公司是一家医疗结构，该公司投资电子商务，建立各种万维网的系统。下列应用中，属于B2C电子商务模式的是。（）", "options": [{"key": "A", "text": "一套电子采购系统加快了装运速度、减少库存，并降低成本"}, {"key": "B", "text": "凯乐公司的内联网允许医生和其他雇员以电子化方式订购补给品、设备和服务"}, {"key": "C", "text": "凯乐公司内联网有一项功能可以查询医生给每个病人开的药方"}, {"key": "D", "text": "凯撒公司网站允许病人通过因特网和电子邮件向公司雇员预订或查询门诊时间"}], "answer": "D", "correctIdx": [3], "id": 22, "multi": true}, {"num": 3, "type": "多选题", "question": "按照商业模式划分，B2C电子商务可以分为（）。", "options": [{"key": "A", "text": "直销模式"}, {"key": "B", "text": "商城模式"}, {"key": "C", "text": "平台模式"}, {"key": "D", "text": "团购模式"}], "answer": "ABCD", "correctIdx": [0, 1, 2, 3], "id": 23, "multi": true}, {"num": 4, "type": "多选题", "question": "国内常见的B2B平台有哪些？（）", "options": [{"key": "A", "text": "阿里巴巴"}, {"key": "B", "text": "中国制造商"}, {"key": "C", "text": "中国供应商"}, {"key": "D", "text": "敦煌网"}], "answer": "ABCD", "correctIdx": [0, 1, 2, 3], "id": 24, "multi": true}, {"num": 5, "type": "多选题", "question": "线上货源的优点有哪些？（）", "options": [{"key": "A", "text": "种类繁多"}, {"key": "B", "text": "价格透明"}, {"key": "C", "text": "诚信风险大"}, {"key": "D", "text": "库存压力小"}], "answer": "ABD", "correctIdx": [0, 1, 3], "id": 25, "multi": true}, {"num": 6, "type": "多选题", "question": "下列选项中，关于批发市场进货技巧的说法正确的是？", "options": [{"key": "A", "text": "选择的每种商品都只进一小部分作为样品，通过样品去了解消费者的市场需求。"}, {"key": "B", "text": "资金分散投入，产品种类平均分配。"}, {"key": "C", "text": "大量进新货，不去顾忌需求量。"}, {"key": "D", "text": "为避免麻烦，进货一次进满，以后不补货。"}], "answer": "AB", "correctIdx": [0, 1], "id": 26, "multi": true}, {"num": 7, "type": "多选题", "question": "现在货源的有点有哪些？（）", "options": [{"key": "A", "text": "实地感受"}, {"key": "B", "text": "快速方便"}, {"key": "C", "text": "种类有局限性"}, {"key": "D", "text": "库存压力大"}], "answer": "AB", "correctIdx": [0, 1], "id": 27, "multi": true}, {"num": 8, "type": "多选题", "question": "支付宝的注册方法有哪些？（ ）", "options": [{"key": "A", "text": "手机号码注册"}, {"key": "B", "text": "QQ号码注册"}, {"key": "C", "text": "邮箱注册"}, {"key": "D", "text": "微信号码注册"}], "answer": "AC", "correctIdx": [0, 2], "id": 28, "multi": true}, {"num": 9, "type": "多选题", "question": "注册支付宝账户要填写的信息是。（）", "options": [{"key": "A", "text": "真实姓名"}, {"key": "B", "text": "证件类型"}, {"key": "C", "text": "证件号码"}, {"key": "D", "text": "安全保护问题"}], "answer": "ABCD", "correctIdx": [0, 1, 2, 3], "id": 29, "multi": true}, {"num": 10, "type": "多选题", "question": "入驻天猫店铺时有一些注意事项，下列选项中描述错误的是？", "options": [{"key": "A", "text": "选择店铺类型/品牌/类目时，如申请的是专营店需至少提交2个品牌"}, {"key": "B", "text": "如果商家品牌不在招商品牌池内，需要先评估品牌实力，然后审核资质"}, {"key": "C", "text": "天猫店铺品牌资质提交后，如果后期有更改需求，仍然可以更改"}, {"key": "D", "text": "完成锁定保证金/缴纳年费操作24小时后，店铺才能发布商品"}], "answer": "C", "correctIdx": [2], "id": 30, "multi": true}, {"num": 11, "type": "多选题", "question": "关于宝贝的发布技巧，说法正确的是。（）", "options": [{"key": "A", "text": "最好将宝贝同时发布"}, {"key": "B", "text": "商品选择在黄金时间段内上架"}, {"key": "C", "text": "上架商品距离结束时间越近，在商品默认搜索中排名越靠前"}, {"key": "D", "text": "将有特点的商品排在店铺推荐位上"}], "answer": "BCD", "correctIdx": [1, 2, 3], "id": 31, "multi": true}, {"num": 12, "type": "多选题", "question": "下列选项中，对宝贝发布的相关描述正确的是？（ ）", "options": [{"key": "A", "text": "发布宝贝时，如果发布的是自创品牌，需要填写品牌信息，进行品牌申请"}, {"key": "B", "text": "如需要批量发布宝贝，可以通过淘宝助理进行批量发布"}, {"key": "C", "text": "设置商品的类目属性、标题、主题和详情页时，应尽可能全面，可以随意设置"}, {"key": "D", "text": "发布宝贝时可先简单设置相关信息，后期进行修改"}], "answer": "AB", "correctIdx": [0, 1], "id": 32, "multi": true}, {"num": 13, "type": "多选题", "question": "店铺装修中，应根据哪些因素确定装修风格？（）", "options": [{"key": "A", "text": "店铺主营商品"}, {"key": "B", "text": "目标消费人群的审美观"}, {"key": "C", "text": "当前季节"}, {"key": "D", "text": "即将进行的店铺活动"}], "answer": "ABCD", "correctIdx": [0, 1, 2, 3], "id": 33, "multi": true}, {"num": 14, "type": "多选题", "question": "淘宝旺铺分为哪几类？", "options": [{"key": "A", "text": "旺铺专业版0"}, {"key": "B", "text": "旺铺免费版0"}, {"key": "C", "text": "旺铺基础版0"}, {"key": "D", "text": "旺铺智能版"}], "answer": "ACD", "correctIdx": [0, 2, 3], "id": 34, "multi": true}, {"num": 15, "type": "多选题", "question": "店铺装修时，店招必备要点有哪些？", "options": [{"key": "A", "text": "品牌logo和店铺名"}, {"key": "B", "text": "品牌slogan"}, {"key": "C", "text": "视觉点（促销信息，优惠信息等）"}, {"key": "D", "text": "关注和收藏店铺入口"}], "answer": "ABCD", "correctIdx": [0, 1, 2, 3], "id": 35, "multi": true}, {"num": 16, "type": "多选题", "question": "关于淘宝运营中所需要的各类图片尺寸大小，下列说法正确的有。（）", "options": [{"key": "A", "text": "商品主图的尺寸：宽500*高500像素"}, {"key": "B", "text": "商品图片的尺寸：宽500*高500像素，大小在120kb以内，要求JPG或GIF格式"}, {"key": "C", "text": "店标图片的尺寸：宽100*高100像素，大小在80k以内，支持JPG或GIF格式"}, {"key": "D", "text": "宝贝描述图片的尺寸：没有特殊要求，可根据需要宽700*高700像素，大小在100k以内。"}], "answer": "BC", "correctIdx": [1, 2], "id": 36, "multi": true}, {"num": 17, "type": "多选题", "question": "下列选项中，属于网店店招组成部分的是？", "options": [{"key": "A", "text": "店铺名称"}, {"key": "B", "text": "店铺口号"}, {"key": "C", "text": "店铺logo"}, {"key": "D", "text": "促销活动"}], "answer": "ABCD", "correctIdx": [0, 1, 2, 3], "id": 37, "multi": true}, {"num": 18, "type": "多选题", "question": "下列选项中，哪些内容可以添加在店铺页尾。（）", "options": [{"key": "A", "text": "微信/微博链接"}, {"key": "B", "text": "收藏按钮"}, {"key": "C", "text": "店铺活动"}, {"key": "D", "text": "发货须知"}], "answer": "ABCD", "correctIdx": [0, 1, 2, 3], "id": 38, "multi": true}, {"num": 19, "type": "多选题", "question": "下列选项中，属于网店客服工作内容的是（）。", "options": [{"key": "A", "text": "销售接待"}, {"key": "B", "text": "订单处理"}, {"key": "C", "text": "售后服务"}, {"key": "D", "text": "发货"}], "answer": "ABC", "correctIdx": [0, 1, 2], "id": 39, "multi": true}, {"num": 20, "type": "多选题", "question": "下列选项中，关于网店客服工作意义的说法正确的是（）。", "options": [{"key": "A", "text": "降低推广成本"}, {"key": "B", "text": "维系老顾客"}, {"key": "C", "text": "塑造店铺形象"}, {"key": "D", "text": "提高转化率"}], "answer": "BCD", "correctIdx": [1, 2, 3], "id": 40, "multi": true}, {"num": 21, "type": "多选题", "question": "下列选项中，属于网店客服应掌握的技能和知识包括（）。", "options": [{"key": "A", "text": "产品知识"}, {"key": "B", "text": "店铺活动"}, {"key": "C", "text": "财务知识"}, {"key": "D", "text": "支付流程与规则"}], "answer": "ABD", "correctIdx": [0, 1, 3], "id": 41, "multi": true}, {"num": 22, "type": "多选题", "question": "下列选项中，关于卖家子账号领取数量的说法正确的是（）。", "options": [{"key": "A", "text": "３颗钻的淘宝店，可以免费领取１１个"}, {"key": "B", "text": "１皇冠淘宝店可以免费领取２１个子账号"}, {"key": "C", "text": "５金冠的淘宝店可以免费领取３１个子账号"}, {"key": "D", "text": "天猫红冠卖家可以免费领取３１个子账号"}], "answer": "AB", "correctIdx": [0, 1], "id": 42, "multi": true}, {"num": 23, "type": "多选题", "question": "下列选项中，属于网店售前客服的工作内容的是（）。", "options": [{"key": "A", "text": "订单处理"}, {"key": "B", "text": "介绍商品"}, {"key": "C", "text": "与买家沟通"}, {"key": "D", "text": "进店问候"}], "answer": "BCD", "correctIdx": [1, 2, 3], "id": 43, "multi": true}, {"num": 24, "type": "多选题", "question": "下列选项中，关于电子商务与物流的关系的说法正确的是（）。", "options": [{"key": "A", "text": "电子商务与物流之间相互影响，相互促进"}, {"key": "B", "text": "电子商务推动物流产业加速发展"}, {"key": "C", "text": "电商物流是伴随电子商务的发展而衍生的产业"}, {"key": "D", "text": "物流是电子商务的重要组成部分"}], "answer": "ABD", "correctIdx": [0, 1, 3], "id": 44, "multi": true}, {"num": 25, "type": "多选题", "question": "下列选项中，关于我国国内电子商务物流发展现状的说法正确的是（）。", "options": [{"key": "A", "text": "信息技术广泛应用"}, {"key": "B", "text": "跨境电商物流快速发展"}, {"key": "C", "text": "农村电商物流成为新热点"}, {"key": "D", "text": "发展规模不断扩大"}], "answer": "ABCD", "correctIdx": [0, 1, 2, 3], "id": 45, "multi": true}, {"num": 26, "type": "多选题", "question": "下列选项中，关于我国国内电子商务物流发展面临问题的说法正确的是（）。", "options": [{"key": "A", "text": "快递成本不断增加，利润压缩"}, {"key": "B", "text": "电商物流发展不平衡影响电子商务业务开展"}, {"key": "C", "text": "物流企业竞争激烈，影响行业健康发展"}, {"key": "D", "text": "最后一公里落地难导致网络难以全面铺开"}], "answer": "BCD", "correctIdx": [1, 2, 3], "id": 46, "multi": true}, {"num": 27, "type": "多选题", "question": "下列选项中，属于目前常见的网店模式的是（）。", "options": [{"key": "A", "text": "京东物流"}, {"key": "B", "text": "菜鸟联盟"}, {"key": "C", "text": "邮政快递"}, {"key": "D", "text": "德邦快递"}], "answer": "ACD", "correctIdx": [0, 2, 3], "id": 47, "multi": true}, {"num": 28, "type": "多选题", "question": "下列选项中，属于影响网店物流模式选择的因素有（）。", "options": [{"key": "A", "text": "网店与快递网点距离"}, {"key": "B", "text": "发货速度"}, {"key": "C", "text": "快递价格"}, {"key": "D", "text": "快递安全"}], "answer": "BCD", "correctIdx": [1, 2, 3], "id": 48, "multi": true}, {"num": 29, "type": "多选题", "question": "下列选项中，属于仓储管理人员货物维护工作的是（）。", "options": [{"key": "A", "text": "货物丢失"}, {"key": "B", "text": "货物滞留"}, {"key": "C", "text": "货物破损"}, {"key": "D", "text": "订单跟踪"}], "answer": "ABC", "correctIdx": [0, 1, 2], "id": 49, "multi": true}, {"num": 30, "type": "多选题", "question": "下列选项中，属于网店仓储体系组成部分的是（）。", "options": [{"key": "A", "text": "包装区"}, {"key": "B", "text": "货物滞留"}, {"key": "C", "text": "发货区"}, {"key": "D", "text": "存储区"}], "answer": "BCD", "correctIdx": [1, 2, 3], "id": 50, "multi": true}, {"num": 31, "type": "多选题", "question": "下列选项中，属于网店仓储部门人员组织的是（）。", "options": [{"key": "A", "text": "仓库主管"}, {"key": "B", "text": "仓库管理员"}, {"key": "C", "text": "拣货专员"}, {"key": "D", "text": "发货专员"}], "answer": "ABD", "correctIdx": [0, 1, 3], "id": 51, "multi": true}, {"num": 1, "type": "判断题", "question": "2017年上半年国内B2C网络零售市场份额占比中，天猫商城仍旧占据最大份额。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 52, "multi": false}, {"num": 2, "type": "判断题", "question": "淘宝网为淘宝会员打造了非常全面和完善的网上交易平台，包括【PC端】和【无线端】两个端口。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 53, "multi": false}, {"num": 3, "type": "判断题", "question": "集市店俗称淘宝C店，C店是淘宝网中主体经营模式，所收费用较少，门槛较低。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 54, "multi": false}, {"num": 4, "type": "判断题", "question": "专营店可以经营两个及以上他人品牌。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 55, "multi": false}, {"num": 5, "type": "判断题", "question": "淘宝PC端首页的天猫活动区，是专业对天猫商家推出天猫主题营销活动，商家一旦入选能够获得较高的流量。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 56, "multi": false}, {"num": 6, "type": "判断题", "question": "广义的电子商务概念指的是利用互联网从事的商务或活动，将电子工具的内容锁定在了互联网这种表现媒介和形式上。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 57, "multi": false}, {"num": 7, "type": "判断题", "question": "资金流主要是指资金的转移过程，包括付款、转帐、兑换等过程。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 58, "multi": false}, {"num": 8, "type": "判断题", "question": "电子商务仅是指因特网环境下企业利用商务网站，从事产品销售的经营活动。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 59, "multi": false}, {"num": 9, "type": "判断题", "question": "网上开店是一种典型的狭义电子商务模式。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 60, "multi": false}, {"num": 10, "type": "判断题", "question": "电子商务所具有的开放性和全球性特点能为中小企业创造更多的贸易机会。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 61, "multi": false}, {"num": 11, "type": "判断题", "question": "电子商务可以不受时间和空间的限制。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 62, "multi": false}, {"num": 12, "type": "判断题", "question": "虽然电子商务重新定义了传统的商业流通模式，但不能使生产者直接面对消费者。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 63, "multi": false}, {"num": 13, "type": "判断题", "question": "电子商务的发展为大众创业、万众创新提供了新的空间与舞台。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 64, "multi": false}, {"num": 14, "type": "判断题", "question": "B2C电子商务一般以【网络零售】为主，主要借助与互联网开展【在线销售】活动。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 65, "multi": false}, {"num": 15, "type": "判断题", "question": "O2O是指将线下的商务活动与互联网结合，让互联网成为线下交易的平台。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 66, "multi": false}, {"num": 16, "type": "判断题", "question": "网络零售与传统零售相比具有口碑优势。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 67, "multi": false}, {"num": 17, "type": "判断题", "question": "网络零售优势多于传统零售，所以可以完全取代传统零售的方式。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 68, "multi": false}, {"num": 18, "type": "判断题", "question": "避开竞争对手的市场定位策略市场风险较小，成功率较高。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 69, "multi": false}, {"num": 19, "type": "判断题", "question": "用户人群定位是店铺定位的基础，直接影响着店铺产品款式、风格、价格以及商品描述等。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 70, "multi": false}, {"num": 20, "type": "判断题", "question": "店铺在批发网站进货时，只需对“货描相符”、“响应速度”、“发货速度”、“回头率”四方面进行考察即可。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 71, "multi": false}, {"num": 21, "type": "判断题", "question": "批发市场也是常见的进货渠道，但有些批发商供货不稳定，对于店铺销售影响较大。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 72, "multi": false}, {"num": 22, "type": "判断题", "question": "从厂家进货可以节省进货成本，且货源和产品质量能得到保证。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 73, "multi": false}, {"num": 23, "type": "判断题", "question": "外贸尾单是指厂家在生产外贸订单时剩余的库存商品。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 74, "multi": false}, {"num": 24, "type": "判断题", "question": "引流款就是网店的主推产品，也是整个店铺最主要的利润来源。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 75, "multi": false}, {"num": 25, "type": "判断题", "question": "通常活动款在整个店铺中的占比为10%。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 76, "multi": false}, {"num": 26, "type": "判断题", "question": "形象款的选择，应该是一些高品质、高客单价的极小众产品。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 77, "multi": false}, {"num": 27, "type": "判断题", "question": "一个实名身份证只能注册一家淘宝店铺。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 78, "multi": false}, {"num": 28, "type": "判断题", "question": "淘宝会员名注册成功后可以修改，可以选择一些容易记忆的名称。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 79, "multi": false}, {"num": 29, "type": "判断题", "question": "在淘宝网开设店铺，必须要进行支付宝账户的实名认证。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 80, "multi": false}, {"num": 30, "type": "判断题", "question": "网上开店是一种典型的狭义电子商务模式。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 81, "multi": false}, {"num": 31, "type": "判断题", "question": "在注册天猫店铺时，如申请经营专营店，需至少提交2个品牌。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 82, "multi": false}, {"num": 32, "type": "判断题", "question": "天猫店铺开通后，商家需要在10天内完成锁定/缴纳保证金操作。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 83, "multi": false}, {"num": 33, "type": "判断题", "question": "注册天猫店铺使用的支付宝账户不可以与任何淘宝账号绑定。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 84, "multi": false}, {"num": 34, "type": "判断题", "question": "淘宝助理是一款免费客户端工具软件，通过它可以快速完成很多商品的管理操作。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 85, "multi": false}, {"num": 35, "type": "判断题", "question": "淘宝助理可以批量下载和编辑商品。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 86, "multi": false}, {"num": 36, "type": "判断题", "question": "商家在淘宝商城发布的商品数量必须有现货库存。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 87, "multi": false}, {"num": 37, "type": "判断题", "question": "店铺装修中，根据目标人群的审美观确定店铺装修风格即可。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 88, "multi": false}, {"num": 38, "type": "判断题", "question": "任何店铺使用旺铺智能版都需要支付每个月99元的费用。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 89, "multi": false}, {"num": 39, "type": "判断题", "question": "旺铺基础版无法设置背景色，两边一般都是白色。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 90, "multi": false}, {"num": 40, "type": "判断题", "question": "旺铺基础版装修布局多为190px和750px两栏布局。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 91, "multi": false}, {"num": 41, "type": "判断题", "question": "新店刚创建时，店铺装修后台的默认模板为基础版，可以免费使用。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 92, "multi": false}, {"num": 42, "type": "判断题", "question": "只要是淘宝旺铺都可以直接在左侧栏添加自定义页面。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 93, "multi": false}, {"num": 43, "type": "判断题", "question": "旺铺的自定义页面最多只能有6个。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 94, "multi": false}, {"num": 44, "type": "判断题", "question": "一钻以下的店铺可以免费使用智能版。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 95, "multi": false}, {"num": 45, "type": "判断题", "question": "淘宝店铺装修时的店招高的一般为100个像素。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 96, "multi": false}, {"num": 46, "type": "判断题", "question": "装修淘宝店铺主要是对PC端进行装修，无线端页面只需进行简单装修。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 97, "multi": false}, {"num": 47, "type": "判断题", "question": "淘宝店招的图片大小不能超过100KB。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 98, "multi": false}, {"num": 48, "type": "判断题", "question": "对淘宝店铺进行装修时，店招图片的默认尺寸为1920px×150px。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 99, "multi": false}, {"num": 49, "type": "判断题", "question": "店铺招牌是在“店铺装修”中设置的。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 100, "multi": false}, {"num": 50, "type": "判断题", "question": "图片轮播主要用于宣传和展示店铺促销活动和主推宝贝，对于提升店铺流量和促成交易有重要影响。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 101, "multi": false}, {"num": 51, "type": "判断题", "question": "在页尾模块放置“店铺产品活动模块”，可以增加店铺活动曝光量，方便顾客直接到达活动区选购商品。（）( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 102, "multi": false}, {"num": 52, "type": "判断题", "question": "如今的手机淘宝，承载着店铺主要流量来源，装修好无线端店铺首页同样非常重要。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 103, "multi": false}, {"num": 53, "type": "判断题", "question": "无线端店铺招牌与PC端店招展示信息相同。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 104, "multi": false}, {"num": 54, "type": "判断题", "question": "微淘是宣传店铺的品牌文化、发布促销活动、管理新老客户、定向推送优秀内容的平台。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 105, "multi": false}, {"num": 55, "type": "判断题", "question": "网店客服售后服务的内容非常多，主要包括退换货处理、中差评处理以及物流跟踪等。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 106, "multi": false}, {"num": 56, "type": "判断题", "question": "通过对网店客服的销售量进行统计考核，可以了解网店客服的工作业绩。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 107, "multi": false}, {"num": 57, "type": "判断题", "question": "身为一名网店客服，应当具备一定的计算机技能，例如熟练操作office办公软件。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 108, "multi": false}, {"num": 58, "type": "判断题", "question": "新创建的子账号，需要用主账号为子账号开通相应权限之后才可以使用。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 109, "multi": false}, {"num": 59, "type": "判断题", "question": "当买家付款成功之后，交易状态为“买家已付款”，此时客服应及时联系快递人员揽件发货。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 110, "multi": false}, {"num": 60, "type": "判断题", "question": "如果买家退货原因与店铺无关，客服决不能接受买家退货。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 111, "multi": false}, {"num": 61, "type": "判断题", "question": "客户关系管理也是网店客服工作的内容。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 112, "multi": false}, {"num": 62, "type": "判断题", "question": "网店客服绩效考核只是手段，并不是目的，绩效反馈才是绩效管理的关键部分。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 113, "multi": false}, {"num": 63, "type": "判断题", "question": "对于售前客服绩效考核的指标是销售额完成量、咨询转化率以及及时处理买家问题等。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 114, "multi": false}, {"num": 64, "type": "判断题", "question": "对于售中客服绩效考核的指标是整理好分析交易过程，协助发货以及及时回复买家问题。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 115, "multi": false}, {"num": 65, "type": "判断题", "question": "网店客服在核对订单信息时如果发现用户信息订单信息有误需要及时联系买家，跟买家说明情况，减少不必要误会。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 116, "multi": false}, {"num": 66, "type": "判断题", "question": "农村电商物流整体网点分布比较分散，服务设施陈旧，一定程度上制约了电商物流的发展。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 117, "multi": false}, {"num": 67, "type": "判断题", "question": "中西部地区电商物流发展缓慢是因为中西部地区的电商企业较少，无法为其提供良好的发展环境。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 118, "multi": false}, {"num": 68, "type": "判断题", "question": "对于体积较大、重量高的货物，使用快递发货比较方便。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 119, "multi": false}, {"num": 69, "type": "判断题", "question": "影响网店物流选择的主要因素包括价格和发货速度。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 120, "multi": false}, {"num": 70, "type": "判断题", "question": "为了保证商品完好无损的送达客户手中，卖家在选择快递服务时，可以为商品购买保险。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 121, "multi": false}, {"num": 71, "type": "判断题", "question": "快递价格与商品成本息息相关，为了降低成本，卖家应当选择价格低的快递公司。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 122, "multi": false}, {"num": 72, "type": "判断题", "question": "物流作为电子商务交易中重要的环节，物流服务的好坏直接影响着商品交易结果。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 123, "multi": false}, {"num": 73, "type": "判断题", "question": "发货就是将卖家将买家购买的商品通过快递发送给买家。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 124, "multi": false}, {"num": 74, "type": "判断题", "question": "网店仓库就是个放货的地方，仓储管理就是存货和发货。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 125, "multi": false}, {"num": 75, "type": "判断题", "question": "对于网店仓库，收货区和发货区都应该安排一台有扫描枪的电脑，扫描商品入库和出库。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "对", "correctIdx": [0], "id": 126, "multi": false}, {"num": 76, "type": "判断题", "question": "审单员主要工作是根据订单信息，负责对来往货物的检查验收，确认产品名称、数量正确无误后入库。( )", "options": [{"key": "对", "text": ""}, {"key": "错", "text": ""}], "answer": "错", "correctIdx": [1], "id": 127, "multi": false}]}</script>
+<script>const raw = JSON.parse(document.getElementById('quiz-data').textContent);
+const questions = raw.questions;
+const STORAGE_KEY = 'ds_quiz_all_cards_v2';
+const LET = ['A', 'B', 'C', 'D'];
+
+function emptyState() { return {mode: 'practice', round: 1, order: {}, answers: {}, locked: {}}; }
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (s && s.answers && s.locked) {
+      s.mode = s.mode === 'recite' ? 'recite' : 'practice';
+      s.round = s.round || 1;
+      s.order = s.order || {};
+      return s;
+    }
+  } catch (e) {}
+  return emptyState();
+}
+let state = loadState();
+try { localStorage.removeItem('ds_quiz_all_cards_v1'); } catch (e) {}
+
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* ---------- 选项顺序：答案跟着内容走，不跟着字母走 ---------- */
+function keyPool(q) { return q.type === '判断题' ? ['对', '错'] : LET.slice(0, q.options.length); }
+function identity(q) { return q.options.map((_, i) => i); }
+function orderOf(q) { return state.order[q.id] || identity(q); }
+function displayedOptions(q) {
+  const pool = keyPool(q);
+  return orderOf(q).map((oi, pos) => ({key: pool[pos], text: q.options[oi].text, oi: oi}));
+}
+function answerKeys(q) {
+  const pool = keyPool(q);
+  return orderOf(q)
+    .map((oi, pos) => (q.correctIdx.indexOf(oi) >= 0 ? pool[pos] : null))
+    .filter(Boolean);
+}
+function answerLabel(q) {
+  const keys = answerKeys(q);
+  const map = {};
+  displayedOptions(q).forEach(o => { map[o.key] = o.text; });
+  const withText = keys.filter(k => map[k]);
+  if (q.type === '判断题' || !withText.length) return keys.join('、');
+  return keys.join('、') + '（' + keys.map(k => map[k]).join(' / ') + '）';
+}
+
+function selectedFor(id) { return state.answers[id] || []; }
+function norm(arr) { return [...arr].sort().join('|'); }
+function isLocked(q) { return !!state.locked[q.id]; }
+function isCorrect(q) { return isLocked(q) && norm(selectedFor(q.id)) === norm(answerKeys(q)); }
+function escapeHTML(str) {
+  return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+/* ---------- 统计 ---------- */
+function updateStats() {
+  const total = questions.length;
+  const done = questions.filter(isLocked).length;
+  const right = questions.filter(isCorrect).length;
+  const wrong = done - right;
+  const rate = done ? Math.round(right / done * 100) : 0;
+  document.getElementById('totalNum').textContent = total;
+  document.getElementById('singleNum').textContent = raw.meta.single;
+  document.getElementById('multiNum').textContent = raw.meta.multi;
+  document.getElementById('judgeNum').textContent = raw.meta.judge;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('rightCount').textContent = right;
+  document.getElementById('wrongCount').textContent = wrong;
+  document.getElementById('rateText').textContent = rate + '%';
+  document.getElementById('progressBar').style.width = (done / total * 100) + '%';
+}
+
+const GROUPS = [
+  {el: 'grid-single', match: q => q.type === '单选题'},
+  {el: 'grid-multi',  match: q => q.type === '多选题'},
+  {el: 'grid-judge',  match: q => q.type === '判断题'},
+];
+
+function render() {
+  updateStats();
+  GROUPS.forEach(g => {
+    const box = document.getElementById(g.el);
+    if (box) box.innerHTML = questions.filter(g.match).map(renderCard).join('');
+  });
+}
+
+function renderCard(item) {
+  const recite = state.mode === 'recite';
+  const sel = selectedFor(item.id);
+  const locked = isLocked(item);
+  const correctKeys = answerKeys(item);
+  const revealed = locked || recite;
+  const correct = locked && norm(sel) === norm(correctKeys);
+  const statusText = recite ? '答案已标出' : (!locked ? '未作答' : (correct ? '正确' : '错误'));
+  const statusClass = recite ? 'recite' : (!locked ? '' : (correct ? 'ok' : 'bad'));
+  const cardClass = recite ? 'recite' : (!locked ? 'unanswered' : (correct ? 'correct' : 'wrong'));
+  const isMulti = !!item.multi;
+  const inputType = isMulti ? 'checkbox' : 'radio';
+
+  const optionsHTML = displayedOptions(item).map(opt => {
+    // 背诵模式不显示刷题时的选中痕迹，只标出正确答案
+    const checked = !recite && sel.includes(opt.key);
+    let optionClass = checked ? 'selected' : '';
+    if (revealed) {
+      optionClass += ' locked';
+      if (correctKeys.includes(opt.key)) optionClass += ' right';
+      if (!recite && checked && !correctKeys.includes(opt.key)) optionClass += ' wrong';
+    }
+    const handler = isMulti
+      ? `toggleMulti(${item.id}, '${escapeHTML(opt.key)}')`
+      : `chooseAnswer(${item.id}, '${escapeHTML(opt.key)}')`;
+    return `<label class="option ${optionClass}">
+      <input type="${inputType}" name="q_${item.id}" value="${escapeHTML(opt.key)}" ${checked ? 'checked' : ''} ${revealed ? 'disabled' : ''} onchange="${handler}">
+      <span class="key">${escapeHTML(opt.key)}</span>
+      <span>${escapeHTML(opt.text)}</span>
+    </label>`;
+  }).join('');
+
+  let answerLine;
+  if (recite) {
+    answerLine = `正确答案：${escapeHTML(answerLabel(item))}`;
+  } else if (locked) {
+    answerLine = correct
+      ? `你的答案：${escapeHTML(sel.join('、'))}`
+      : `你的答案：${escapeHTML(sel.join('、'))}；正确答案：${escapeHTML(answerKeys(item).join('、'))}`;
+  } else {
+    answerLine = isMulti ? '多选题：可勾选多个选项，选好后点“确认答案”' : '选中后自动判断，选完不可修改';
+  }
+
+  const confirmBtn = (isMulti && !revealed)
+    ? `<button class="btn-confirm" ${sel.length ? '' : 'disabled'} onclick="confirmMulti(${item.id})">确认答案</button>`
+    : '';
+
+  return `<article id="q-${item.id}" class="card ${cardClass}" data-type="${escapeHTML(item.type)}">
+    <div class="card-head">
+      <span class="tag ${item.type === '判断题' ? 'judge' : ''}">原题号 ${escapeHTML(item.num)} · ${escapeHTML(item.type)}</span>
+      <span class="status ${statusClass}">${statusText}</span>
+    </div>
+    <div class="qbody">
+      <div class="qtitle">${escapeHTML(item.question)}</div>
+      <div class="options">${optionsHTML}</div>
+    </div>
+    <div class="card-foot">
+      ${confirmBtn}
+      <span class="answer-line">${answerLine}</span>
+    </div>
+  </article>`;
+}
+
+window.chooseAnswer = function(id, key) {
+  const q = questions.find(x => x.id === id);
+  if (!q || isLocked(q) || state.mode !== 'practice') return;
+  state.answers[id] = [key];
+  state.locked[id] = true;
+  saveState();
+  render();
+}
+
+window.toggleMulti = function(id, key) {
+  const q = questions.find(x => x.id === id);
+  if (!q || isLocked(q) || state.mode !== 'practice') return;
+  const cur = new Set(selectedFor(id));
+  if (cur.has(key)) cur.delete(key); else cur.add(key);
+  state.answers[id] = [...cur];
+  saveState();
+  render();
+}
+
+window.confirmMulti = function(id) {
+  const q = questions.find(x => x.id === id);
+  if (!q || isLocked(q) || state.mode !== 'practice') return;
+  if (!selectedFor(id).length) return;
+  state.locked[id] = true;
+  saveState();
+  render();
+}
+
+/* ---------- 模式切换 ---------- */
+function applyMode() {
+  const app = document.querySelector('.app');
+  app.classList.toggle('recite', state.mode === 'recite');
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === state.mode);
+  });
+}
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (state.mode === btn.dataset.mode) return;
+    state.mode = btn.dataset.mode;
+    saveState();
+    applyMode();
+    render();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+
+/* ---------- 打乱选项 ---------- */
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function shuffleOptions() {
+  const order = {};
+  questions.forEach(q => {
+    if (q.type === '判断题' || q.options.length < 2) return;
+    const base = identity(q);
+    let p = shuffleArray(base);
+    let guard = 0;
+    while (p.join(',') === base.join(',') && guard++ < 10) p = shuffleArray(base);
+    order[q.id] = p;
+  });
+  state.order = order;
+  state.answers = {};
+  state.locked = {};
+  saveState();
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+document.getElementById('shuffleBtn').addEventListener('click', shuffleOptions);
+
+document.getElementById('restartBtn').onclick = () => {
+  state.answers = {};
+  state.locked = {};
+  saveState();
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+};
+
+applyMode();
+render();
+
+/* 左侧分区跳转：滚动时高亮当前区块 */
+const navLinks = Array.from(document.querySelectorAll('.jumpnav .jump-item'));
+const navSections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+function updateNav() {
+  let current = 0;
+  const line = 132;
+  navSections.forEach((sec, i) => {
+    if (sec && sec.getBoundingClientRect().top <= line) current = i;
+  });
+  navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+}
+document.addEventListener('scroll', updateNav, {passive: true});
+window.addEventListener('resize', updateNav);
+updateNav();
+</script>
+</body>
+</html>
