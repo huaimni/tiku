@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考点复习</title>
+<style>
+body{background:#eef1f7;margin:8px;font:15px system-ui;color:#34425a;text-align:center}
+canvas{display:block;width:100%;max-width:960px;height:auto;margin:0 auto 12px;background:white;box-shadow:0 2px 8px #15274018}
+</style>
+<p role="status">正在加载…</p>
+<main></main>
+<script type="module">
+const status = document.querySelector('p');
+const files = {media:'新媒体考点复习全册.pdf',es6:'ES6与JavaScript期末大题图文讲解版.pdf'};
+try {
+  const pdfjs = await import('./pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = './pdf.worker.min.mjs';
+  const pdf = await pdfjs.getDocument({url:files[location.search.slice(1)],isEvalSupported:false}).promise;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      draw(target).catch(showError);
+    }
+  }, {rootMargin:'800px'});
+  async function draw(canvas) {
+    const page = await pdf.getPage(Number(canvas.dataset.page));
+    const viewport = page.getViewport({scale:2.4});
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+    page.cleanup();
+  }
+  for (let i=1;i<=pdf.numPages;i++) {
+    const canvas = document.createElement('canvas');
+    canvas.width=595;
+    canvas.height=842;
+    canvas.dataset.page=i;
+    canvas.setAttribute('aria-label','第 '+i+' 页，共 '+pdf.numPages+' 页');
+    document.querySelector('main').append(canvas);
+    observer.observe(canvas);
+  }
+  status.hidden=true;
+} catch(error) { showError(error); }
+function showError(error) {
+  console.error(error);
+  status.hidden=false;
+  status.textContent='加载失败，请刷新重试。';
+}
+</script>
+</html>
