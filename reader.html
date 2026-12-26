@@ -7,15 +7,46 @@
 body{background:#eef1f7;margin:8px;font:15px system-ui;color:#34425a;text-align:center}
 canvas{display:block;width:100%;max-width:960px;height:auto;margin:0 auto 12px;background:white;box-shadow:0 2px 8px #15274018}
 </style>
-<p role="status">正在加载…</p>
+<p role="status">正在读取 PDF…</p>
+<button hidden onclick="location.reload()">重新加载</button>
 <main></main>
 <script type="module">
 const status = document.querySelector('p');
 const files = {media:'新媒体考点复习全册.pdf',es6:'ES6与JavaScript期末大题图文讲解版.pdf'};
+let timer, failed=false;
+function progress(message) {
+  if(failed) return;
+  status.textContent=message;
+  clearTimeout(timer);
+  timer=setTimeout(() => {
+    status.textContent=message+' 等待时间较长，可以继续等待或重试。';
+    document.querySelector('button').hidden=false;
+  },15000);
+}
+async function readPDF() {
+  const response=await fetch(files[location.search.slice(1)]);
+  if (!response.ok) throw Error('PDF HTTP '+response.status);
+  const size=Number(response.headers.get('content-length'));
+  const reader=response.body.getReader(), chunks=[];
+  let received=0;
+  while(true) {
+    const {done,value}=await reader.read();
+    if(done) break;
+    chunks.push(value);
+    received+=value.length;
+    progress('已读取 '+Math.round(received/1024)+' KB'+(size?' / '+Math.round(size/1024)+' KB':''));
+  }
+  progress('正在准备阅读器…');
+  return new Uint8Array(await new Blob(chunks).arrayBuffer());
+}
 try {
-  const pdfjs = await import('./pdf.min.mjs');
-  pdfjs.GlobalWorkerOptions.workerSrc = './pdf.worker.min.mjs';
-  const pdf = await pdfjs.getDocument({url:files[location.search.slice(1)],isEvalSupported:false}).promise;
+  progress('正在读取 PDF…');
+  const [{pdfjs,worker},data]=await Promise.all([import('./pdf.min.mjs').then(lib=>{
+    lib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.mjs';
+    return {pdfjs:lib,worker:new lib.PDFWorker()};
+  }),readPDF()]);
+  progress('正在显示第一页…');
+  const pdf = await pdfjs.getDocument({data,worker,isEvalSupported:false}).promise;
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
@@ -38,11 +69,17 @@ try {
     canvas.dataset.page=i;
     canvas.setAttribute('aria-label','第 '+i+' 页，共 '+pdf.numPages+' 页');
     document.querySelector('main').append(canvas);
-    observer.observe(canvas);
+    if(i===1) await draw(canvas);
+    else observer.observe(canvas);
   }
+  clearTimeout(timer);
   status.hidden=true;
+  document.querySelector('button').hidden=true;
 } catch(error) { showError(error); }
 function showError(error) {
+  failed=true;
+  clearTimeout(timer);
+  document.querySelector('button').hidden=false;
   console.error(error);
   status.hidden=false;
   status.textContent='加载失败，请刷新重试。';
